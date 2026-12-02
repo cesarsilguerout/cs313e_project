@@ -63,6 +63,9 @@ class Fatigue:
                 self.inventory[name].add_run(distance, pace)
 
     def log_run(self, name, distance, pace):
+        """
+        Add a run that is not already in the csv file
+        """
         if name not in self.inventory:
             self.inventory[name] = Shoe(name)
 
@@ -90,11 +93,59 @@ class Fatigue:
 
         return shoes
 
+def run_menu(tracker):
+    while True:
+        print("\nSHOE REPLACEMENT TRACKER")
+        print("1. View shoe inventory (sorted by stress)")
+        print("2. Log a new run")
+        print("3. Look up a specific shoe")
+        print("4. Exit")
+
+        choice = input("Select an option (1-4): ")
+
+        if choice == "1":
+            print("\nSHOE INVENTORY (HIGHEST STRESS FIRST)")
+            for shoe in tracker.sort_stress():
+                print(shoe)
+
+        elif choice == "2":
+            model = input("Enter shoe model: ").strip()
+            if not model:
+                print("Shoe model cannot be empty.")
+                continue
+
+            try:
+                distance = float(input("Enter distance (miles): "))
+                pace = float(input("Enter pace (decimal min/mile, e.g. 8.5): "))
+                if distance <= 0 or pace <= 0:
+                    print("Distance and pace must be positive numbers.")
+                    continue
+
+            except ValueError:
+                print("Invalid number. Please try again.")
+                continue
+
+            tracker.log_run(model, distance, pace)
+            print(f"Logged {distance:.2f} mi @ {pace:.2f} pace for {model}.")
+
+        elif choice == "3":
+            model = input("Enter exact shoe model to look up: ").strip()
+            if model in tracker.inventory:
+                print(tracker.inventory[model])
+            else:
+                print(f"{model} not found in inventory")
+
+        elif choice == "4":
+            print("Exiting Shoe Replacement Tracker.")
+            break
+
+        else:
+            print("Invalid choice. Please enter a number from 1 to 4")
+
+
 if __name__ == "__main__":
     fatigue_tracker = Fatigue()
 
     fatigue_tracker.load_runs("running_log.csv")
 
-    print("SHOE REPLACEMENT TRACKER")
-    for shoe in fatigue_tracker.sort_stress():
-        print(shoe)
+    run_menu(fatigue_tracker)
