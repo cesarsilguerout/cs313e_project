@@ -71,9 +71,16 @@ class Fatigue:
         n = len(shoes)
 
         for i in range(n):
+            swapped = False
+
             for j in range(0, n - i - 1):
+                
                 if shoes[j].stress < shoes[j + 1].stress:
                     shoes[j], shoes[j + 1] = shoes[j + 1], shoes[j]
+                    swapped = True
+
+            if not swapped:
+                break
 
         return shoes
 
