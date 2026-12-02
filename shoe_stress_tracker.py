@@ -62,6 +62,12 @@ class Fatigue:
 
                 self.inventory[name].add_run(distance, pace)
 
+    def log_run(self, name, distance, pace):
+        if name not in self.inventory:
+            self.inventory[name] = Shoe(name)
+
+        self.inventory[name].add_run(distance, pace)
+    
     def sort_stress(self):
         """
         Sorts the shoes by stress levels
