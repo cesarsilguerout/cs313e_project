@@ -57,10 +57,7 @@ class Fatigue:
                 distance = float(row['Distance'])
                 pace = float(row['Pace'])
 
-                if name not in self.inventory:
-                    self.inventory[name] = Shoe(name)
-
-                self.inventory[name].add_run(distance, pace)
+                self.log_run(name, distance, pace)
 
     def log_run(self, name, distance, pace):
         """
@@ -70,7 +67,7 @@ class Fatigue:
             self.inventory[name] = Shoe(name)
 
         self.inventory[name].add_run(distance, pace)
-    
+
     def sort_stress(self):
         """
         Sorts the shoes by stress levels
@@ -83,7 +80,7 @@ class Fatigue:
             swapped = False
 
             for j in range(0, n - i - 1):
-                
+
                 if shoes[j].stress < shoes[j + 1].stress:
                     shoes[j], shoes[j + 1] = shoes[j + 1], shoes[j]
                     swapped = True
@@ -94,6 +91,10 @@ class Fatigue:
         return shoes
 
 def run_menu(tracker):
+    """
+    Menu that prompts user for display options and additions to the data
+    """
+
     while True:
         print("\nSHOE REPLACEMENT TRACKER")
         print("1. View shoe inventory (sorted by stress)")
@@ -104,12 +105,16 @@ def run_menu(tracker):
         choice = input("Select an option (1-4): ")
 
         if choice == "1":
+
             print("\nSHOE INVENTORY (HIGHEST STRESS FIRST)")
+
             for shoe in tracker.sort_stress():
                 print(shoe)
 
         elif choice == "2":
+
             model = input("Enter shoe model: ").strip()
+
             if not model:
                 print("Shoe model cannot be empty.")
                 continue
@@ -129,7 +134,9 @@ def run_menu(tracker):
             print(f"Logged {distance:.2f} mi @ {pace:.2f} pace for {model}.")
 
         elif choice == "3":
+
             model = input("Enter exact shoe model to look up: ").strip()
+
             if model in tracker.inventory:
                 print(tracker.inventory[model])
             else:
@@ -144,8 +151,8 @@ def run_menu(tracker):
 
 
 if __name__ == "__main__":
-    fatigue_tracker = Fatigue()
 
+    fatigue_tracker = Fatigue()
     fatigue_tracker.load_runs("running_log.csv")
 
     run_menu(fatigue_tracker)
